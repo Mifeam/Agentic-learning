@@ -1,0 +1,23 @@
+MIDTERM PRESENTATION — MING WANG
+Target: 5 minutes
+
+SLIDE 1 | 0:00–0:30
+Hi, I’m Ming Wang. My project studies external memory in agentic learning. I distinguish three abilities: optimizing a solution through feedback, transferring experience to new tasks, and discovering the shared structure behind those tasks. Can a fixed LLM learn across interactions without updating its weights?
+
+SLIDE 2 | 0:30–1:18
+I use a one-four-one ReLU network. All thirteen reference parameters are known: four input weights stay fixed, leaving nine target parameter offsets to infer. The function f is the known reference network, and g is the unknown target. The target comes from a hidden transformation with a public task variable z. Experiment A has one hidden coefficient, a horizontal shift. B adds amplitude scaling, and C adds a vertical shift. The agent must infer the offsets and ideally discover the shared transformation rule.
+
+SLIDE 3 | 1:18–2:15
+During training, the agent sees the reference parameters, z, and five target samples. It proposes offsets and receives mean squared error and residuals. We compare four conditions: no persistent memory, numerical records, textual summaries, and both. Starting from version five, all agents have identical access to current-task history; only cross-task memory differs. To measure learning, we use frozen transfer tests: a new task, one proposal, and no target samples or feedback. Our score is the log ratio of reference error to agent error, so positive means improvement.
+
+SLIDE 4 | 2:15–2:54
+First, I test single-task optimization with thirty proposals. All four agents improve the reference. M00 reaches a score of 1.214, comparable to random hill climbing. Extra memory actually performs worse in this pilot. Here, memory is used within the task. This suggests that unstructured history may interfere with optimization, although we have not directly tested the mechanism. So I next examine memory across related tasks.
+
+SLIDE 5 | 2:54–3:38
+Experiment B uses six tasks on the same network, with different values of z but a shared hidden transformation. All groups share the first task and have equal task-local information. After training, they predict three unseen contexts without feedback. The hybrid achieves the strongest transfer, while no memory performs worst. Both individual memory types improve over the reference. This suggests that an LLM can learn from experience, although the knowledge might still be specific to this network.
+
+SLIDE 6 | 3:38–4:25
+Experiment C introduces twelve different reference networks and adds a vertical shift to the transformation. Numerical memory achieves the highest within-task optimization score among the agents, but the lowest final transfer. Textual and hybrid memory obtain positive transfer, with hybrid performing best. This suggests a distinction between useful optimization experience and generalizable knowledge. These are preliminary results from one environment, and the transformation also changes, so we cannot attribute the entire difference to network diversity alone.
+
+SLIDE 7 | 4:25–5:00
+The next stage of the study extends the benchmark to seventy-two tasks and repeated frozen tests. We examine query budgets, memory capacity, and hybrid architectures, including joint consolidation that revisits older numerical evidence. The ultimate question is whether the agent can abstract reliable rules rather than just retain successful examples. The preliminary experiments suggest that optimization and learning are distinct abilities. Thank you.
